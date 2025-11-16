@@ -830,7 +830,7 @@ void VehicleBody3D::_update_friction(PhysicsDirectBodyState3D *s) {
 		for (int wheel = 0; wheel < wheels.size(); wheel++) {
 			if (m_sideImpulse[wheel] != real_t(0.)) {
 				if (wheels[wheel]->m_skidInfo < real_t(1.)) {
-					m_forwardImpulse.write[wheel] *= wheels[wheel]->m_skidInfo;
+					//m_forwardImpulse.write[wheel] *= wheels[wheel]->m_skidInfo; Fix later, but full forward power should not be lost on slide
 					m_sideImpulse.write[wheel] *= wheels[wheel]->m_skidInfo;
 				}
 			}
